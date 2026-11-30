@@ -9,132 +9,233 @@
 </head>
 <body>
 
-<header>
-    <h1>📦 Smart Delivery Bag Optimizer</h1>
-    <p>Explore four algorithmic approaches to package selection</p>
-</header>
+    <header>
+        <h1>📦 Smart Delivery Bag Optimizer</h1>
+        <p>Explore and compare four algorithms to solve the 0/1 Knapsack Problem</p>
+    </header>
 
-<main>
-    <section class="intro">
-        <h2>About Our Project</h2>
+    <main>
+
+        <section class="intro-section">
+            <h2>🎯 About This Project</h2>
+            <p>
+                The Smart Delivery Bag Optimizer helps select packages
+                to maximize total value without exceeding the bag's weight capacity.
+                Each package can either be selected or rejected.
+            </p>
+        </section>
+
+        <section>
+            <h2>📥 Enter Package Details</h2>
+
+            <div class="input-group">
+                <label for="capacity">Bag Capacity (kg)</label>
+                <input type="number" id="capacity" min="1" max="5000" value="10">
+            </div>
+
+            <div class="input-group">
+                <label for="packages">Packages (one package per line)</label>
+                <textarea id="packages" rows="7"
+                    placeholder="Laptop, 5, 100&#10;Books, 4, 90&#10;Food, 3, 70&#10;Clothes, 2, 40"></textarea>
+                <small>Format: Package Name, Weight, Value</small>
+            </div>
+
+            <div class="button-group">
+                <button onclick="loadExample()">Load Example</button>
+                <button onclick="runAllAlgorithms()" class="primary-btn">
+                    🚀 Optimize Packages
+                </button>
+            </div>
+
+            <p id="error" class="error-message"></p>
+        </section>
+
+        <section id="combinations-section">
+            <h2>🔍 All Possible Package Combinations</h2>
+            <p>
+                Explore every possible selection of packages. Each combination
+                displays its total weight, total value, and whether it fits
+                within the bag capacity.
+            </p>
+
+            <div class="combination-summary">
+                <div class="summary-card">
+                    <h3>Total Combinations</h3>
+                    <p id="total-combinations">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Valid Combinations</h3>
+                    <p id="valid-combinations">0</p>
+                </div>
+                <div class="summary-card">
+                    <h3>Invalid Combinations</h3>
+                    <p id="invalid-combinations">0</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="combinations-table">
+                    <thead>
+                        <tr>
+                            <th>Combination No.</th>
+                            <th>Selected Packages</th>
+                            <th>Total Weight</th>
+                            <th>Total Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="combinations-body">
+                        <tr>
+                            <td colspan="5">
+                                Click Optimize Packages to generate combinations.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="previous-page"
+                    onclick="changeCombinationPage(-1)" disabled>
+                    ← Previous
+                </button>
+                <span id="page-info">Page 0 of 0</span>
+                <button id="next-page"
+                    onclick="changeCombinationPage(1)" disabled>
+                    Next →
+                </button>
+            </div>
+
+            <p class="info-text">
+                Combinations are displayed page by page to keep the website fast.
+            </p>
+        </section>
+
+        <section id="algorithm-section">
+            <h2>🧠 Algorithm Explorer</h2>
+            <p>
+                Select an algorithm to understand its approach, steps,
+                and final result.
+            </p>
+
+            <div class="algorithm-tabs">
+                <button class="tab-btn active"
+                    onclick="showAlgorithm('brute')">Brute Force</button>
+                <button class="tab-btn"
+                    onclick="showAlgorithm('greedy')">Greedy</button>
+                <button class="tab-btn"
+                    onclick="showAlgorithm('dp')">Dynamic Programming</button>
+                <button class="tab-btn"
+                    onclick="showAlgorithm('backtracking')">Backtracking</button>
+            </div>
+
+            <div id="result">
+                <p>
+                    Click Optimize Packages to see how the algorithms solve the problem.
+                </p>
+            </div>
+        </section>
+
+        <section id="comparison-section">
+            <h2>📊 Compare Algorithm Results</h2>
+            <p>
+                Compare the selected packages, total weight, total value,
+                and operations performed by all four algorithms.
+            </p>
+
+            <div class="table-container">
+                <table id="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Selected Packages</th>
+                            <th>Total Weight</th>
+                            <th>Total Value</th>
+                            <th>Operations / States</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-body">
+                        <tr>
+                            <td colspan="5">
+                                Run the algorithms to compare their results.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>⚡ Algorithm Complexity Comparison</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Always Optimal?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brute Force</td>
+                            <td>O(n × 2ⁿ)</td>
+                            <td>O(n)</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Greedy</td>
+                            <td>O(n log n)</td>
+                            <td>O(n)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td>Dynamic Programming</td>
+                            <td>O(n × W)</td>
+                            <td>O(n × W)</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Backtracking</td>
+                            <td>O(2ⁿ) worst case</td>
+                            <td>O(n)</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="info-text">
+                n = Number of packages. W = Bag capacity.
+                Backtracking may explore fewer states through pruning,
+                but its worst-case time complexity is exponential.
+            </p>
+        </section>
+
+        <section>
+            <h2>📚 What You Will Learn</h2>
+            <ul>
+                <li>How the 0/1 Knapsack Problem works.</li>
+                <li>How to generate all possible package combinations.</li>
+                <li>How Brute Force checks every possible selection.</li>
+                <li>How Greedy uses the value-to-weight ratio.</li>
+                <li>How Dynamic Programming finds an optimal solution.</li>
+                <li>How Backtracking explores and prunes possibilities.</li>
+                <li>How to compare algorithm performance.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
         <p>
-            A delivery person has a bag with limited weight capacity.
-            The goal is to select packages that provide the maximum
-            total value without exceeding the bag capacity.
+            Smart Delivery Bag Optimizer |
+            Design and Analysis of Algorithms Project
         </p>
-        <p>
-            This project solves the 0/1 Knapsack Problem using
-            Brute Force, Greedy, Dynamic Programming and Backtracking.
-        </p>
-    </section>
+    </footer>
 
-    <section class="problem">
-        <h2>Enter Package Details</h2>
-
-        <label for="capacity">Delivery Bag Capacity (kg)</label>
-        <input type="number" id="capacity" min="1"
-               max="5000" placeholder="Example: 10">
-
-        <label for="packages">
-            Package details (one package per line)
-        </label>
-
-        <p class="hint">
-            Format: Package Name, Weight, Value
-        </p>
-
-        <textarea id="packages" rows="7"
-            placeholder="Laptop, 5, 100&#10;Books, 4, 90&#10;Food, 3, 70&#10;Clothes, 2, 40"></textarea>
-
-        <div class="form-buttons">
-            <button onclick="loadExample()" class="secondary">
-                Load Example
-            </button>
-
-            <button onclick="runAllAlgorithms()">
-                Optimize Packages
-            </button>
-        </div>
-
-        <p id="error"></p>
-    </section>
-
-    <section class="algorithms">
-        <h2>Choose an Algorithm</h2>
-
-        <div class="tabs">
-            <button onclick="showAlgorithm('brute')" class="tab active"
-                id="tab-brute">Brute Force</button>
-
-            <button onclick="showAlgorithm('greedy')" class="tab"
-                id="tab-greedy">Greedy</button>
-
-            <button onclick="showAlgorithm('dp')" class="tab"
-                id="tab-dp">Dynamic Programming</button>
-
-            <button onclick="showAlgorithm('backtracking')" class="tab"
-                id="tab-backtracking">Backtracking</button>
-        </div>
-
-        <div id="result">
-            Enter package details and click Optimize Packages.
-        </div>
-    </section>
-
-    <section class="comparison">
-        <h2>Algorithm Complexity Comparison</h2>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Algorithm</th>
-                    <th>Time Complexity</th>
-                    <th>Space Complexity</th>
-                    <th>Optimal?</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>Brute Force</td>
-                    <td>O(n × 2ⁿ)</td>
-                    <td>O(n)</td>
-                    <td>Yes</td>
-                </tr>
-
-                <tr>
-                    <td>Greedy</td>
-                    <td>O(n log n)</td>
-                    <td>O(n)</td>
-                    <td>Not always</td>
-                </tr>
-
-                <tr>
-                    <td>Dynamic Programming</td>
-                    <td>O(n × W)</td>
-                    <td>O(n × W)</td>
-                    <td>Yes</td>
-                </tr>
-
-                <tr>
-                    <td>Backtracking</td>
-                    <td>O(2ⁿ)</td>
-                    <td>O(n)</td>
-                    <td>Yes</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <p class="hint">
-            n = Number of packages, W = Bag capacity.
-        </p>
-    </section>
-</main>
-
-<footer>
-    <p>Smart Delivery Bag Optimizer | Algorithm Explorer Project</p>
-</footer>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
